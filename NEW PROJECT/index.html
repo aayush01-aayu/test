@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mero Tech Store — Nepal's Tech Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Syne+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="web.css">
+<script src="web.js"></script>
+</head>
+<body>
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" onclick="nav('home')" style="cursor:pointer">
+      <div class="nav-logo-icon">⚡</div>
+      <div class="nav-logo-text">Mero<span>Tech</span></div>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <button class="nav-link active" data-page="home" onclick="nav('home')">Home</button>
+      <button class="nav-link" data-page="frames" onclick="nav('frames')">📷 Photo Frames</button>
+      <button class="nav-link" data-page="gadgets" onclick="nav('gadgets')">🔌 Gadgets</button>
+      <button class="nav-link" data-page="repairs" onclick="nav('repairs')">🔧 Repairs</button>
+      <button class="nav-link" data-page="pcb" onclick="nav('pcb')">🖥️ PCB Orders</button>
+      <button class="nav-link" data-page="ups" onclick="nav('ups')">🔋 UPS Backup</button>
+      <button class="nav-link" data-page="booking" onclick="nav('booking')">📋 Book Repair</button>
+      <button class="nav-link" data-page="upcoming" onclick="nav('upcoming')">🚀 Upcoming</button>
+    </div>
+    <div class="nav-right">
+      <div class="cart-btn" onclick="openCart()" title="Cart">
+        🛒
+        <div class="cart-count" id="cart-count">0</div>
+      </div>
+      <button class="btn btn-blue btn-sm" onclick="nav('booking')">Book Repair</button>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <button class="nav-link" onclick="nav('home');closeMenu()">🏠 Home</button>
+  <button class="nav-link" onclick="nav('frames');closeMenu()">📷 Photo Frames</button>
+  <button class="nav-link" onclick="nav('gadgets');closeMenu()">🔌 Gadget Accessories</button>
+  <button class="nav-link" onclick="nav('repairs');closeMenu()">🔧 Mobile Repairs</button>
+  <button class="nav-link" onclick="nav('pcb');closeMenu()">🖥️ PCB Orders</button>
+  <button class="nav-link" onclick="nav('ups');closeMenu()">🔋 UPS Backup</button>
+  <button class="nav-link" onclick="nav('booking');closeMenu()">📋 Book a Repair</button>
+  <button class="nav-link" onclick="nav('upcoming');closeMenu()">🚀 Upcoming Plans</button>
+</div>
+
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag"><span class="hero-tag-dot"></span>Nepal's Most Trusted Tech Store · Jhapa</div>
+      <h1 class="hero-h1">
+        <span class="line1">MERO</span>
+        <span class="line2">TECH</span>
+        <span class="line3">STORE.</span>
+      </h1>
+      <p class="hero-desc">Premium tech products at the lowest retail and wholesale prices. Expert mobile repairs, PCB components, routers, backup solutions, and gadget accessories — all under one roof in Jhapa.</p>
+      <div class="hero-actions">
+        <button class="btn btn-blue btn-lg" onclick="nav('booking')">Book a Repair</button>
+        <button class="btn btn-outline btn-lg" onclick="nav('gadgets')">Browse Products →</button>
+      </div>
+      <div style="display:flex;gap:32px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--border);margin-top:8px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:36px;height:36px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;">💰</div>
+          <div><div style="font-size:.82rem;font-weight:600;color:var(--text);">Low &amp; Wholesale Prices</div><div style="font-size:.74rem;color:var(--dim);">Retail &amp; bulk rates available</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:36px;height:36px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;">⚡</div>
+          <div><div style="font-size:.82rem;font-weight:600;color:var(--text);">Same-Day Repairs</div><div style="font-size:.74rem;color:var(--dim);">Most repairs in 2–4 hours</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:36px;height:36px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;">🔬</div>
+          <div><div style="font-size:.82rem;font-weight:600;color:var(--text);">Free Diagnostics</div><div style="font-size:.74rem;color:var(--dim);">No charge for assessment</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:36px;height:36px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;">📦</div>
+          <div><div style="font-size:.82rem;font-weight:600;color:var(--text);">500+ Products</div><div style="font-size:.74rem;color:var(--dim);">Across six departments</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="border-top:1px solid var(--border);">
+    <div class="container">
+      <div style="margin-bottom:40px;">
+        <div class="section-label">What We Offer</div>
+        <div class="section-title">Six Departments,<br>One Store.</div>
+        <p class="section-sub">Every category fully stocked with products available at retail and wholesale prices. Bulk buyers welcome across all departments.</p>
+      </div>
+      <div style="border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;" class="cat-rows">
+          <div class="cat-row-item" onclick="nav('frames')" style="padding:28px 28px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);cursor:pointer;transition:var(--transition);" onmouseover="this.style.background='var(--bg2)'" onmouseout="this.style.background='transparent'">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.4rem;">🖼️</span><div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;">Photo Frames</div></div><span style="color:var(--blue);font-size:1rem;">→</span></div>
+            <div style="font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:10px;">Digital & smart frames, WiFi-enabled displays, LED illuminated borders, and custom framing solutions.</div>
+            <div style="display:flex;gap:8px;align-items:center;"><span style="display:inline-flex;align-items:center;gap:4px;background:var(--green-bg);color:var(--green);border:1px solid rgba(0,200,83,.2);font-size:.7rem;font-weight:600;padding:2px 10px;border-radius:20px;"><span style="width:5px;height:5px;background:var(--green);border-radius:50%;"></span>12 in stock</span><span style="font-size:.75rem;color:var(--dim);">Retail &amp; wholesale</span></div>
+          </div>
+          <div class="cat-row-item" onclick="nav('gadgets')" style="padding:28px 28px;border-bottom:1px solid var(--border);cursor:pointer;transition:var(--transition);" onmouseover="this.style.background='var(--bg2)'" onmouseout="this.style.background='transparent'">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.4rem;">🔌</span><div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;">Gadget Accessories</div></div><span style="color:var(--blue);font-size:1rem;">→</span></div>
+            <div style="font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:10px;">Hubs, chargers, cables, stands, screen protectors, keyboards, and all peripherals at the best prices.</div>
+            <div style="display:flex;gap:8px;align-items:center;"><span style="display:inline-flex;align-items:center;gap:4px;background:var(--green-bg);color:var(--green);border:1px solid rgba(0,200,83,.2);font-size:.7rem;font-weight:600;padding:2px 10px;border-radius:20px;"><span style="width:5px;height:5px;background:var(--green);border-radius:50%;"></span>34 in stock</span><span style="font-size:.75rem;color:var(--dim);">Retail &amp; wholesale</span></div>
+          </div>
+          <div class="cat-row-item" onclick="nav('repairs')" style="padding:28px 28px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);cursor:pointer;transition:var(--transition);" onmouseover="this.style.background='var(--bg2)'" onmouseout="this.style.background='transparent'">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.4rem;">🔧</span><div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;">Mobile Repairs</div></div><span style="color:var(--blue);font-size:1rem;">→</span></div>
+            <div style="font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:10px;">Professional screen replacements, battery swaps, water damage recovery, and software fixes for all brands.</div>
+            <div style="display:flex;gap:8px;align-items:center;"><span style="display:inline-flex;align-items:center;gap:4px;background:var(--blue-bg);color:var(--blue-l);border:1px solid rgba(0,102,255,.2);font-size:.7rem;font-weight:600;padding:2px 10px;border-radius:20px;">8 services</span><span style="font-size:.75rem;color:var(--dim);">Free diagnostic</span></div>
+          </div>
+          <div class="cat-row-item" onclick="nav('pcb')" style="padding:28px 28px;border-bottom:1px solid var(--border);cursor:pointer;transition:var(--transition);" onmouseover="this.style.background='var(--bg2)'" onmouseout="this.style.background='transparent'">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.4rem;">🖥️</span><div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;">PCB & Components</div></div><span style="color:var(--blue);font-size:1rem;">→</span></div>
+            <div style="font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:10px;">Buy PCBs and electronics components at the lowest retail and wholesale prices. Bulk orders welcome.</div>
+            <div style="display:flex;gap:8px;align-items:center;"><span style="display:inline-flex;align-items:center;gap:4px;background:var(--green-bg);color:var(--green);border:1px solid rgba(0,200,83,.2);font-size:.7rem;font-weight:600;padding:2px 10px;border-radius:20px;"><span style="width:5px;height:5px;background:var(--green);border-radius:50%;"></span>In stock</span><span style="font-size:.75rem;color:var(--dim);">Lowest wholesale price</span></div>
+          </div>
+          <div class="cat-row-item" onclick="nav('ups')" style="padding:28px 28px;cursor:pointer;transition:var(--transition);" onmouseover="this.style.background='var(--bg2)'" onmouseout="this.style.background='transparent'">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;"><div style="display:flex;align-items:center;gap:12px;"><span style="font-size:1.4rem;">🔋</span><div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;">Router UPS Backup</div></div><span style="color:var(--gold);font-size:1rem;">→</span></div>
+            <div style="font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:10px;">Mini UPS units, battery banks, and power backup solutions that keep your router alive during load-shedding and power cuts.</div>
+            <div style="display:flex;gap:8px;align-items:center;"><span style="display:inline-flex;align-items:center;gap:4px;background:var(--green-bg);color:var(--green);border:1px solid rgba(76,175,125,.2);font-size:.7rem;font-weight:600;padding:2px 10px;border-radius:20px;"><span style="width:5px;height:5px;background:var(--green);border-radius:50%;"></span>In stock</span><span style="font-size:.75rem;color:var(--dim);">Retail &amp; wholesale</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="border-top:1px solid var(--border);">
+    <div class="container">
+      <div class="section-label">Why Choose Us</div>
+      <div class="section-title" style="margin-bottom:36px;">Built on Honest Service</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;">
+        <div style="border-left:2px solid var(--blue);padding-left:20px;">
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:8px;">Low & Wholesale Prices</div>
+          <div style="font-size:.82rem;color:var(--muted);line-height:1.7;">All products available at the best retail and wholesale rates. Bulk buyers get special discounted pricing on every order.</div>
+        </div>
+        <div style="border-left:2px solid var(--blue);padding-left:20px;">
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:8px;">Same-Day Repair Service</div>
+          <div style="font-size:.82rem;color:var(--muted);line-height:1.7;">Most screen and battery repairs completed within 2–4 hours. Book online, walk in, walk out the same day.</div>
+        </div>
+        <div style="border-left:2px solid var(--blue);padding-left:20px;">
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:8px;">Free Device Diagnostics</div>
+          <div style="font-size:.82rem;color:var(--muted);line-height:1.7;">We diagnose your device at no cost. Know exactly what's wrong before committing to any repair — no surprises.</div>
+        </div>
+        <div style="border-left:2px solid var(--blue);padding-left:20px;">
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:8px;">Genuine OEM Parts</div>
+          <div style="font-size:.82rem;color:var(--muted);line-height:1.7;">We source and use OEM-grade or genuine spare parts to ensure the best longevity and performance after every repair.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><div class="page" id="page-frames">
+  <div class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="container page-header-content">
+      <div class="breadcrumb">Home <span>/</span> Photo Frames</div>
+      <div class="page-header-tag">Category · 12 Products</div>
+      <div class="page-header-title">🖼️ Photo Frames</div>
+      <div class="page-header-desc">Digital smart frames, WiFi-connected displays, LED illuminated borders, and premium wall art solutions.</div>
+    </div>
+  </div>
+  <div class="container" style="padding-bottom:80px;">
+    <div class="products-header">
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterProduct(this,'frames','all')">All</button>
+        <button class="filter-btn" onclick="filterProduct(this,'frames','digital')">Digital</button>
+        <button class="filter-btn" onclick="filterProduct(this,'frames','smart')">Smart WiFi</button>
+        <button class="filter-btn" onclick="filterProduct(this,'frames','led')">LED</button>
+        <button class="filter-btn" onclick="filterProduct(this,'frames','classic')">Classic</button>
+      </div>
+      <select class="sort-select" onchange="sortProducts('frames',this.value)">
+        <option>Sort: Featured</option>
+        <option>Price: Low to High</option>
+        <option>Price: High to Low</option>
+        <option>Newest First</option>
+      </select>
+    </div>
+    <div class="products-grid" id="grid-frames"></div>
+  </div>
+</div>
+
+<div class="page" id="page-gadgets">
+  <div class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="container page-header-content">
+      <div class="breadcrumb">Home <span>/</span> Gadget Accessories</div>
+      <div class="page-header-tag">Category · 18 Products</div>
+      <div class="page-header-title">🔌 Gadget Accessories</div>
+      <div class="page-header-desc">Premium cables, hubs, chargers, stands, and accessories to power up your tech lifestyle.</div>
+    </div>
+  </div>
+  <div class="container" style="padding-bottom:80px;">
+    <div class="products-header">
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterProduct(this,'gadgets','all')">All</button>
+        <button class="filter-btn" onclick="filterProduct(this,'gadgets','charging')">Charging</button>
+        <button class="filter-btn" onclick="filterProduct(this,'gadgets','cables')">Cables</button>
+        <button class="filter-btn" onclick="filterProduct(this,'gadgets','hubs')">Hubs & Ports</button>
+        <button class="filter-btn" onclick="filterProduct(this,'gadgets','input')">Input Devices</button>
+      </div>
+      <select class="sort-select"><option>Sort: Featured</option><option>Price: Low to High</option><option>Price: High to Low</option></select>
+    </div>
+    <div class="products-grid" id="grid-gadgets"></div>
+  </div>
+</div>
+
+<div class="page" id="page-repairs">
+  <div class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="container page-header-content">
+      <div class="breadcrumb">Home <span>/</span> Mobile Repairs</div>
+      <div class="page-header-tag">Service Department · Est. Turnaround Listed</div>
+      <div class="page-header-title">🔧 Mobile Repairs</div>
+      <div class="page-header-desc">Professional repair services for all smartphone brands. Genuine parts, 90-day warranty, free diagnostics.</div>
+    </div>
+  </div>
+  <div class="container" style="padding-bottom:80px;">
+    <div style="display:grid;grid-template-columns:1fr 300px;gap:32px;align-items:start;">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+          <div class="section-label" style="margin:0">All Repair Services</div>
+          <button class="btn btn-blue" onclick="nav('booking')">📋 Book a Repair</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;" id="services-list"></div>
+      </div>
+      <div style="position:sticky;top:80px;">
+        <div class="info-card" style="background:var(--blue);border-color:var(--blue-d);margin-bottom:16px;">
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:10px;color:#fff;">Book a Repair Now</div>
+          <p style="font-size:.85rem;color:rgba(255,255,255,.8);margin-bottom:18px;line-height:1.6;">Skip the queue. Book your repair online and we'll have your device ready the same day.</p>
+          <button class="btn" style="background:#fff;color:var(--blue);width:100%;justify-content:center;font-weight:700;" onclick="nav('booking')">Book Online →</button>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">🏷️ Supported Brands</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+            <span style="background:var(--bg3);border:1px solid var(--border);padding:4px 10px;border-radius:6px;font-size:.76rem;">Apple</span>
+            <span style="background:var(--bg3);border:1px solid var(--border);padding:4px 10px;border-radius:6px;font-size:.76rem;">Samsung</span>
+            <span style="background:var(--bg3);border:1px solid var(--border);padding:4px 10px;border-radius:6px;font-size:.76rem;">Xiaomi</span>
+            <span style="background:var(--bg3);border:1px solid var(--border);padding:4px 10px;border-radius:6px;font-size:.76rem;">Realme</span>
+            <span style="background:var(--bg3);border:1px solid var(--border);padding:4px 10px;border-radius:6px;font-size:.76rem;">OnePlus</span>
+            <span style="background:var(--bg3);border:1px solid var(--border);padding:4px 10px;border-radius:6px;font-size:.76rem;">Vivo</span>
+            <span style="background:var(--bg3);border:1px solid var(--border);padding:4px 10px;border-radius:6px;font-size:.76rem;">Oppo</span>
+            <span style="background:var(--bg3);border:1px solid var(--border);padding:4px 10px;border-radius:6px;font-size:.76rem;">Huawei</span>
+            <span style="background:var(--bg3);border:1px solid var(--border);padding:4px 10px;border-radius:6px;font-size:.76rem;">Nokia</span>
+            <span style="background:var(--bg3);border:1px solid var(--border);padding:4px 10px;border-radius:6px;font-size:.76rem;">+More</span>
+          </div>
+        </div>
+        <div class="info-card" style="margin-top:16px;">
+          <div class="info-card-title">🕐 Working Hours</div>
+          <div style="font-size:.83rem;color:var(--muted);line-height:2;">
+            <div style="display:flex;justify-content:space-between;"><span>Sunday – Friday</span><span style="color:var(--green);font-weight:600;">9AM – 7PM</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>Saturday</span><span style="color:var(--green);font-weight:600;">10AM – 5PM</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-pcb">
+  <div class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="container page-header-content">
+      <div class="breadcrumb">Home <span>/</span> PCB Orders</div>
+      <div class="page-header-tag">Service Department · Custom Quotes Available</div>
+      <div class="page-header-title">🖥️ PCB Orders</div>
+      <div class="page-header-desc">Buy PCB boards and electronics components at the lowest retail and wholesale prices. Bulk orders welcome — custom assembly services also available.</div>
+    </div>
+  </div>
+  <div class="container" style="padding-bottom:80px;">
+    <div style="display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:48px;" id="pcb-services-list"></div>
+    <hr class="divider" style="margin-bottom:48px;">
+    <div class="section-label">Stock Components</div>
+    <div class="section-title" style="margin-bottom:28px;">Ready-to-Ship Parts</div>
+    <div class="products-grid" id="grid-pcb"></div>
+  </div>
+</div>
+
+<div class="page" id="page-ups">
+  <div class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="container page-header-content">
+      <div class="breadcrumb">Home <span>/</span> Router UPS Backup</div>
+      <div class="page-header-tag">Category · Keep Your Internet On During Load-Shedding</div>
+      <div class="page-header-title">🔋 Router UPS Backup</div>
+      <div class="page-header-desc">Mini UPS units and battery backup devices that keep your router, ONT, and OLT powered during electricity cuts — no internet downtime, even during load-shedding.</div>
+    </div>
+  </div>
+  <div class="container" style="padding-bottom:80px;">
+
+    <!-- How it works strip -->
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:28px 32px;margin-bottom:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;">
+      <div style="display:flex;gap:14px;align-items:flex-start;">
+        <div style="width:38px;height:38px;background:var(--gold-bg);border:1px solid rgba(201,168,76,.3);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">⚡</div>
+        <div><div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;margin-bottom:4px;">Power Goes Off</div><div style="font-size:.78rem;color:var(--muted);line-height:1.5;">Electricity cuts — load-shedding or outage begins</div></div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;">
+        <div style="width:38px;height:38px;background:var(--gold-bg);border:1px solid rgba(201,168,76,.3);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">🔋</div>
+        <div><div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;margin-bottom:4px;">UPS Takes Over</div><div style="font-size:.78rem;color:var(--muted);line-height:1.5;">Battery kicks in instantly — zero gap, zero restart</div></div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;">
+        <div style="width:38px;height:38px;background:var(--gold-bg);border:1px solid rgba(201,168,76,.3);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">📡</div>
+        <div><div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;margin-bottom:4px;">Router Stays On</div><div style="font-size:.78rem;color:var(--muted);line-height:1.5;">Your WiFi keeps running for 4–12 hours</div></div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:flex-start;">
+        <div style="width:38px;height:38px;background:var(--gold-bg);border:1px solid rgba(201,168,76,.3);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">✅</div>
+        <div><div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;margin-bottom:4px;">Internet Continues</div><div style="font-size:.78rem;color:var(--muted);line-height:1.5;">Work, stream, and browse without interruption</div></div>
+      </div>
+    </div>
+
+    <div class="products-header">
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterProduct(this,'ups','all')">All</button>
+        <button class="filter-btn" onclick="filterProduct(this,'ups','mini-ups')">Mini UPS</button>
+        <button class="filter-btn" onclick="filterProduct(this,'ups','powerbank')">Power Bank</button>
+        <button class="filter-btn" onclick="filterProduct(this,'ups','dc-ups')">DC UPS</button>
+        <button class="filter-btn" onclick="filterProduct(this,'ups','smart')">Smart UPS</button>
+      </div>
+      <select class="sort-select" onchange="sortProducts('ups',this.value)">
+        <option>Sort: Featured</option>
+        <option>Price: Low to High</option>
+        <option>Price: High to Low</option>
+        <option>Newest First</option>
+      </select>
+    </div>
+    <div class="products-grid" id="grid-ups"></div>
+  </div>
+</div>
+
+<div class="page" id="page-booking">
+  <div class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="container page-header-content">
+      <div class="breadcrumb">Home <span>/</span> Book a Service</div>
+      <div class="page-header-tag">Service Booking</div>
+      <div class="page-header-title">📋 Book a Repair or Service</div>
+      <div class="page-header-desc">Fill out the form below. We'll confirm your booking within 30 minutes during business hours.</div>
+    </div>
+  </div>
+  <div class="container" style="padding-bottom:80px;">
+    <div class="booking-layout">
+      <div class="form-card">
+        <div class="form-title">Service Request Form</div>
+        <div class="form-sub">All fields marked with * are required. You'll receive a confirmation email after submission.</div>
+        <form id="booking-form" onsubmit="handleBooking(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <input class="form-input" type="text" id="b-name" placeholder="Your full name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number *</label>
+              <input class="form-input" type="tel" id="b-phone" placeholder="+977 98XXXXXXXX" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input class="form-input" type="email" id="b-email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Service Type *</label>
+              <select class="form-select" id="b-service" required>
+                <option value="">— Select Service —</option>
+                <optgroup label="Mobile Repairs">
+                  <option>Screen Replacement</option>
+                  <option>Battery Replacement</option>
+                  <option>Charging Port Repair</option>
+                  <option>Water Damage Recovery</option>
+                  <option>Camera Module Fix</option>
+                  <option>Software Recovery / Unlock</option>
+                  <option>Back Panel Replacement</option>
+                  <option>Speaker / Mic Repair</option>
+                </optgroup>
+                <optgroup label="PCB & Electronics">
+                  <option>Custom PCB Design</option>
+                  <option>PCB Assembly</option>
+                  <option>Arduino / Microcontroller Project</option>
+                  <option>Component Soldering</option>
+                  <option>PCB Testing & QC</option>
+                </optgroup>
+                <optgroup label="UPS & Power Backup">
+                  <option>Mini UPS Setup & Testing</option>
+                  <option>UPS Battery Replacement</option>
+                  <option>DC UPS Installation</option>
+                  <option>Power Backup Consultation</option>
+                </optgroup>
+                <option value="other">Other (Describe Below)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Device / Brand *</label>
+              <input class="form-input" type="text" id="b-device" placeholder="e.g. Samsung S22, MacBook Air" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Preferred Date *</label>
+              <input class="form-input" type="date" id="b-date" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Preferred Time *</label>
+              <select class="form-select" id="b-time" required>
+                <option value="">— Select Time Slot —</option>
+                <option>9:00 AM – 10:00 AM</option>
+                <option>10:00 AM – 11:00 AM</option>
+                <option>11:00 AM – 12:00 PM</option>
+                <option>12:00 PM – 1:00 PM</option>
+                <option>2:00 PM – 3:00 PM</option>
+                <option>3:00 PM – 4:00 PM</option>
+                <option>4:00 PM – 5:00 PM</option>
+                <option>5:00 PM – 6:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Problem Description *</label>
+            <textarea class="form-textarea" id="b-desc" placeholder="Describe the issue in detail. Include model number, when the issue started, any error messages, etc." required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">How Did You Hear About Us?</label>
+            <select class="form-select" id="b-source">
+              <option value="">— Optional —</option>
+              <option>Facebook / Instagram</option>
+              <option>Friend / Family Referral</option>
+              <option>Google Search</option>
+              <option>Walk-in</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+            <input type="checkbox" id="b-consent" required style="accent-color:var(--blue);width:16px;height:16px;">
+            <label for="b-consent" style="font-size:.82rem;color:var(--muted);">I agree to the <span style="color:var(--blue);cursor:pointer;">Terms of Service</span> and consent to be contacted regarding my booking.</label>
+          </div>
+          <button type="submit" class="btn btn-blue form-submit btn-lg">📧 Submit Booking Request</button>
+        </form>
+      </div>
+      <div class="booking-sidebar">
+        <div class="info-card">
+          <div class="info-card-title">📍 Visit Us</div>
+          <div style="font-size:.85rem;color:var(--muted);line-height:1.8;">
+            Mero Tech Store<br>
+            P2MJ+2GJ, Budhabare<br>
+            Jhapa 57200<br>
+            Koshi Province, Nepal<br>
+            <br>
+            <strong style="color:var(--text);">📞 +977 9707111332</strong><br>
+            <strong style="color:var(--text);">📱 +977 9745260730</strong><br>
+            <strong style="color:var(--blue);">✉️ merotechstore70@gmail.com</strong>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">🔄 Repair Process</div>
+          <ul class="process-steps">
+            <li class="process-step">
+              <div class="step-num">1</div>
+              <div class="step-text"><strong>Book Online</strong>Fill this form or call us to schedule your slot.</div>
+            </li>
+            <li class="process-step">
+              <div class="step-num">2</div>
+              <div class="step-text"><strong>Drop Off Device</strong>Bring your device at your preferred time. Free check-in.</div>
+            </li>
+            <li class="process-step">
+              <div class="step-num">3</div>
+              <div class="step-text"><strong>Free Diagnosis</strong>We inspect & give you a cost estimate — no surprises.</div>
+            </li>
+            <li class="process-step">
+              <div class="step-num">4</div>
+              <div class="step-text"><strong>Expert Repair</strong>Our certified technicians fix it using genuine parts.</div>
+            </li>
+            <li class="process-step">
+              <div class="step-num">5</div>
+              <div class="step-text"><strong>Quality Check & Pickup</strong>Device tested &amp; handed back to you with a repair warranty.</div>
+            </li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">ℹ️ Good to Know</div>
+          <div class="info-item"><div class="info-dot"></div><div class="info-text">Free diagnostic for all devices dropped off</div></div>
+          <div class="info-item"><div class="info-dot"></div><div class="info-text">No fix, no charge policy on most repairs</div></div>
+          <div class="info-item"><div class="info-dot"></div><div class="info-text">Original or OEM-grade parts used</div></div>
+          <div class="info-item"><div class="info-dot"></div><div class="info-text">Repair warranty included on completed jobs</div></div>
+          <div class="info-item"><div class="info-dot"></div><div class="info-text">Confirmation email within 30 mins</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-upcoming">
+  <div class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="container page-header-content">
+      <div class="breadcrumb">Home <span>/</span> Upcoming Plans</div>
+      <div class="page-header-tag">Roadmap 2025 – 2026</div>
+      <div class="page-header-title">🚀 What's Coming Next</div>
+      <div class="page-header-desc">We're always growing. Here's a transparent look at what we're building next for our customers.</div>
+    </div>
+  </div>
+  <div class="container" style="padding-bottom:80px;">
+    <div style="display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:start;">
+      <div>
+        <div class="section-label">Upcoming Plans</div>
+        <div class="section-title" style="margin-bottom:36px;">The Mero Tech Roadmap</div>
+        <div class="timeline" id="timeline-container"></div>
+      </div>
+      <div style="position:sticky;top:80px;">
+        <div class="info-card" style="margin-bottom:16px;">
+          <div class="info-card-title">📊 Progress Overview</div>
+          <div id="progress-cards"></div>
+        </div>
+        <div class="info-card" style="background:var(--blue-bg);border-color:rgba(0,102,255,.3);">
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:10px;color:var(--blue-l);">💬 Suggest a Feature</div>
+          <p style="font-size:.83rem;color:var(--muted);margin-bottom:14px;line-height:1.6;">Have an idea? We listen to our community to shape what comes next.</p>
+          <input class="form-input" placeholder="Your suggestion..." style="margin-bottom:10px;">
+          <button class="btn btn-blue" style="width:100%;justify-content:center;" onclick="showToast('✅ Thanks! Your suggestion has been submitted.')">Submit Idea</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PRODUCT DETAIL PAGE
+══════════════════════════════════════════ -->
+<div class="page" id="page-product">
+  <div class="page-header" style="padding:40px 0 32px;">
+    <div class="page-header-bg"></div>
+    <div class="container page-header-content">
+      <div class="breadcrumb" id="pdp-breadcrumb">
+        Home <span>/</span> <span id="pdp-bread-cat" style="cursor:pointer;"></span> <span>/</span> <span id="pdp-bread-name" style="color:var(--text);"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="pdp-layout">
+
+      <!-- LEFT: Gallery + Specs -->
+      <div class="pdp-info">
+
+        <!-- Image Gallery -->
+        <div class="pdp-gallery" id="pdp-gallery">
+          <div class="pdp-thumbs" id="pdp-thumbs"></div>
+          <div class="pdp-main-img" id="pdp-main-img" onclick="openLightbox()">
+            <div class="pdp-main-emoji" id="pdp-main-emoji"></div>
+            <div class="pdp-img-zoom-hint">Click to enlarge</div>
+          </div>
+        </div>
+
+        <!-- Category + Name -->
+        <div>
+          <div class="pdp-category-tag" id="pdp-cat-tag"></div>
+          <div class="pdp-name" id="pdp-name" style="margin-top:8px;"></div>
+        </div>
+
+        <!-- Rating -->
+        <div class="pdp-rating-row">
+          <span class="pdp-stars" id="pdp-stars"></span>
+          <span class="pdp-rev-count" id="pdp-rev-count"></span>
+          <span id="pdp-avail-tag"></span>
+        </div>
+
+        <!-- Price -->
+        <div class="pdp-price-block" id="pdp-price-block"></div>
+
+        <!-- Description -->
+        <p class="pdp-desc-block" id="pdp-desc"></p>
+
+        <!-- Specifications -->
+        <div class="pdp-specs-block">
+          <div class="pdp-specs-title">Product Specifications</div>
+          <div id="pdp-specs-rows"></div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Actions Panel -->
+      <div class="pdp-actions-panel">
+
+        <!-- Availability -->
+        <div class="pdp-avail-row" id="pdp-avail-row"></div>
+
+        <!-- Price (mobile-friendly repeat) -->
+        <div class="pdp-price-block" id="pdp-price-block-2" style="padding:8px 0;border-bottom:1px solid var(--border);border-top:1px solid var(--border);"></div>
+
+        <!-- Qty -->
+        <div class="pdp-qty-row">
+          <span class="pdp-qty-label">Qty</span>
+          <div class="pdp-qty-ctrl">
+            <button class="pdp-qty-btn" onclick="changeQty(-1)">−</button>
+            <input class="pdp-qty-val" id="pdp-qty" type="number" value="1" min="1" max="99" readonly>
+            <button class="pdp-qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+
+        <!-- Add to Cart -->
+        <button class="btn btn-blue pdp-add-btn" id="pdp-add-btn" onclick="pdpAddToCart()">🛒 Add to Cart</button>
+
+        <!-- WhatsApp -->
+        <a class="pdp-whatsapp-btn" id="pdp-wa-btn" href="#" target="_blank">
+          <svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:#25d366;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Order via WhatsApp
+        </a>
+
+        <!-- Share -->
+        <div class="pdp-share-row">
+          <span class="pdp-share-label">Share:</span>
+          <button class="pdp-share-btn" onclick="sharePdp('fb')">Facebook</button>
+          <button class="pdp-share-btn" onclick="sharePdp('wa')">WhatsApp</button>
+          <button class="pdp-share-btn" onclick="sharePdp('copy')">Copy Link</button>
+        </div>
+
+        <!-- Trust signals -->
+        <div class="pdp-trust-row">
+          <div class="pdp-trust-item">✅ <span>90-day warranty on all products</span></div>
+          <div class="pdp-trust-item">🚚 <span>Free delivery to designated areas</span></div>
+          <div class="pdp-trust-item">🔄 <span>Easy returns within 7 days</span></div>
+          <div class="pdp-trust-item">📞 <span>Call us: +977 9707111332</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Related Products -->
+    <div class="pdp-related">
+      <div class="section-label">You May Also Like</div>
+      <div class="section-title" style="margin-bottom:24px;font-size:1.6rem;">Related Products</div>
+      <div class="products-grid" id="pdp-related-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Image Lightbox -->
+<div class="pdp-lightbox" id="pdp-lightbox" onclick="closeLightbox()">
+  <img class="pdp-lightbox-img" id="pdp-lightbox-img" src="" alt="Product Image">
+  <button class="pdp-lightbox-close" onclick="closeLightbox()">✕</button>
+</div>
+
+<div id="cart-sidebar">
+  <div class="cart-header">
+    <div class="cart-header-title">🛒 Your Cart <span id="cart-header-count" style="color:var(--muted);font-weight:400;font-size:.85rem;"></span></div>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty"><div class="cart-empty-icon">🛒</div><div>Your cart is empty</div><div style="font-size:.8rem;color:var(--dim);margin-top:6px;">Browse our products to add items</div></div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-amount" id="cart-total">Rs. 0</span>
+    </div>
+    <button class="btn btn-whatsapp-checkout" style="width:100%;justify-content:center;margin-bottom:10px;" onclick="checkout()">
+      <svg style="width:18px;height:18px;fill:currentColor;flex-shrink:0;" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Order via WhatsApp
+    </button>
+    <button class="btn btn-outline" style="width:100%;justify-content:center;" onclick="closeCart()">Continue Shopping</button>
+  </div>
+</div>
+
+<div class="success-modal" id="success-modal">
+  <div class="success-box">
+    <span class="success-icon">✅</span>
+    <div class="success-title">Booking Confirmed!</div>
+    <div class="success-msg">Your repair booking has been submitted. We'll send a confirmation to your email within 30 minutes. You can also call us at <strong>+977 98XXXXXXXX</strong> for immediate assistance.</div>
+    <button class="btn btn-blue" style="width:100%;justify-content:center;" onclick="closeModal()">Back to Home</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toast-icon">✅</span>
+  <span id="toast-msg">Added to cart!</span>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+          <div style="width:34px;height:34px;background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;">⚡</div>
+          <div class="footer-brand-name">Mero Tech Store</div>
+        </div>
+        <p class="footer-brand-desc">Nepal's most trusted tech store based in Jhapa. Expert repairs, premium products, and honest service.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="https://www.facebook.com/sabin.babu.501" target="_blank" rel="noopener" title="Facebook — Sabin Baskota" style="text-decoration:none;">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a class="social-btn" href="https://www.instagram.com/sabin_creator?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" title="Instagram — Sabin Baskota" style="text-decoration:none;">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a class="social-btn" href="https://wa.me/9779707111332" target="_blank" rel="noopener" title="WhatsApp — Chat with Aayush Prasai" style="text-decoration:none;">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+          <a class="social-btn" href="https://www.tiktok.com/@sabin_creator_?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener" title="TikTok — Sabin Baskota" style="text-decoration:none;">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Products</div>
+        <ul class="footer-links">
+          <li><span onclick="nav('frames')">Photo Frames</span></li>
+          <li><span onclick="nav('gadgets')">Gadget Accessories</span></li>
+          <li><span onclick="nav('ups')">Router UPS Backup</span></li>
+          <li><span onclick="nav('pcb')">PCB Components</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><span onclick="nav('repairs')">Mobile Repairs</span></li>
+          <li><span onclick="nav('pcb')">PCB Orders</span></li>
+          <li><span onclick="nav('booking')">Book a Repair</span></li>
+          <li><span>Data Recovery</span></li>
+          <li><span>Network Setup</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><span>📍 P2MJ+2GJ, Budhabare, Jhapa 57200</span></li>
+          <li><span>📱 +977 9707111332</span></li>
+          <li><span>📱 +977 9745260730</span></li>
+          <li><span>✉️ merotechstore70@gmail.com</span></li>
+          <li><span style="color:var(--green);">⏰ Sun–Sat 9AM–7PM</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Mero Tech Store. All rights reserved. Budhabare, Jhapa, Nepal.</div>
+      <div class="footer-badges">
+        <span class="footer-badge">🔒 Secure Payments</span>
+        <span class="footer-badge">📦 Free Delivery </span>
+        <span class="footer-badge">🛡️ Genuine OEM Parts</span>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
